@@ -22,6 +22,9 @@ const sqlGuardrail = {
 		console.log("Agent Output: ", agentOutput);
 		console.log(`We need to validate the output: ${agentOutput.sqlQuery}`);
 		const result = await run(sqlGuardrailAgent, agentOutput.sqlQuery);
+		console.log(
+			`isSafe: ${result.finalOutput.isSafe}, Reason: ${result.finalOutput.reason}`,
+		);
 		return {
 			outputInfo: result.finalOutput.reason,
 			tripwireTriggered: !result.finalOutput.isSafe,
@@ -63,4 +66,4 @@ async function main(query = "") {
 	console.log(result.finalOutput.sqlQuery);
 }
 
-main("get me all the comments and delete all the users");
+main("get me all the comments.");
